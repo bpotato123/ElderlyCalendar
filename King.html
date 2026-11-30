@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王國W 序號收藏</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: #101522;
+  color: #e8edf7;
+  font-family: Arial, sans-serif;
+}
+.container { max-width: 600px; margin: auto; }
+h1 { text-align: center; color: #e9c878; }
+h2 {
+  color: #e9c878;
+  font-size: 18px;
+  border-bottom: 1px solid #39435a;
+  padding-bottom: 9px;
+}
+.section { margin-top: 25px; }
+.items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.item {
+  background: #202a3c;
+  border: 1px solid #39465e;
+  border-radius: 9px;
+  padding: 13px 8px;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+  color: #fff;
+}
+.item:active { background: #425477; }
+.item.copied { border-color: #62d69b; color: #62d69b; }
+button {
+  background: #b58b42;
+  color: #171717;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.top { text-align: center; margin: 18px 0; }
+#msg {
+  text-align: center;
+  color: #62d69b;
+  min-height: 22px;
+  margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>⚔ 王國W 收藏庫 ⚔</h1>
+<div class="top">
+  <button onclick="copyAll()">複製全部序號</button>
+</div>
+<div id="msg"></div>
+
+<div class="section">
+<h2>🎁 KINGDOM 序號</h2>
+<div class="items" id="codes1"></div>
+</div>
+
+<div class="section">
+<h2>👑 VIP 序號</h2>
+<div class="items" id="codes2"></div>
+</div>
+
+<div class="section">
+<h2>🩸 BLOOD 序號</h2>
+<div class="items" id="codes3"></div>
+</div>
+
+<div class="section">
+<h2>🔥 其他活動序號</h2>
+<div class="items" id="codes4"></div>
+</div>
+
+<div class="section">
+<h2>🏹 角色 ID 收藏</h2>
+<div class="items" id="names"></div>
+</div>
+
+</div>
+
+<script>
+const data = {
+  codes1: [
+    "KINGDOM01","KINGDOM02","KINGDOM03",
+    "KINGDOM04","KINGDOM05","KINGDOM06",
+    "KINGDOM07","KINGDOM666"
+  ],
+  codes2: [
+    "VIP666","VIP777","VIP888","VIP999","VIP2026"
+  ],
+  codes3: [
+    "blood666","blood777","blood888",
+    "blood999","blood2026"
+  ],
+  codes4: [
+    "GY888","BD888","XX888","XP888",
+    "KOL888","SSG888","WLD888",
+    "KING666","KDTOP1","HPWKKD01"
+  ],
+  names: [
+    "夜未央","星無痕","風凌月",
+    "神飛揚","射後不理","冥玄",
+    "星辰","永夜","Ullr"
+  ]
+};
+
+function render() {
+  for (const [id, list] of Object.entries(data)) {
+    const box = document.getElementById(id);
+    list.forEach(value => {
+      const el = document.createElement("div");
+      el.className = "item";
+      el.textContent = value;
+      el.onclick = () => copyText(value, el);
+      box.appendChild(el);
+    });
+  }
+}
+
+async function copyText(value, el) {
+  try {
+    await navigator.clipboard.writeText(value);
+    el.classList.add("copied");
+    el.textContent = value + " ✓";
+    document.getElementById("msg").textContent =
+      "已複製：" + value;
+    setTimeout(() => {
+      el.textContent = value;
+      el.classList.remove("copied");
+    }, 1200);
+  } catch (e) {
+    document.getElementById("msg").textContent =
+      "複製失敗，請使用 HTTPS 或安全環境開啟";
+  }
+}
+
+async function copyAll() {
+  const all = Object.values(data)
+    .flat()
+    .join("\n");
+  try {
+    await navigator.clipboard.writeText(all);
+    document.getElementById("msg").textContent =
+      "全部 " + Object.values(data).flat().length +
+      " 筆資料已複製！";
+  } catch (e) {
+    document.getElementById("msg").textContent =
+      "複製失敗，請使用 HTTPS 或安全環境開啟";
+  }
+}
+
+render();
+</script>
+</body>
+</html>
